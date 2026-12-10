@@ -11,7 +11,21 @@ from fastapi.testclient import TestClient
 server_path = Path(__file__).parent.parent.parent / "server"
 sys.path.insert(0, str(server_path))
 
+import mock_data
 from main import app
+
+
+@pytest.fixture(autouse=True)
+def reset_restocking_orders():
+    """Clear submitted restocking orders before and after every test.
+
+    The list is module-level state shared by the whole test process, so without this
+    an order created in one test would leak into the next. It must be cleared in place
+    (not rebound): main.py imported this same list object.
+    """
+    mock_data.restocking_orders.clear()
+    yield
+    mock_data.restocking_orders.clear()
 
 
 @pytest.fixture
