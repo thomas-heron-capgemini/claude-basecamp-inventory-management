@@ -83,6 +83,22 @@ class TestDemandEndpoints:
                 assert item["trend"].lower() == "stable", \
                     f"New item {item['item_name']} should have stable trend"
 
+    def test_demand_forecast_restocking_fields(self, client):
+        """Test that every forecast carries the stock, cost and category used for restocking."""
+        response = client.get("/api/demand")
+        data = response.json()
+
+        for item in data:
+            assert isinstance(item["current_stock"], int)
+            assert item["current_stock"] >= 0
+            assert isinstance(item["unit_cost"], (int, float))
+            assert item["unit_cost"] > 0
+            assert item["category"]
+
+        # The restocking feature needs a mix of short and well-stocked items
+        shortfalls = [i for i in data if i["forecasted_demand"] > i["current_stock"]]
+        assert 0 < len(shortfalls) < len(data)
+
 
 class TestBacklogEndpoints:
     """Test suite for backlog endpoints."""

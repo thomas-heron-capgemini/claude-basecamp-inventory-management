@@ -35,5 +35,12 @@ recent_transactions = load_json_file('transactions.json')
 # Load purchase orders
 purchase_orders = load_json_file('purchase_orders.json')
 
+# Submitted restocking orders. Unlike the datasets above this is runtime state, not loaded
+# from JSON: it starts empty, is appended to by POST /api/restocking-orders, and resets
+# whenever the server restarts. It is kept separate from `orders` on purpose so restocking
+# orders do not leak into /api/orders, dashboard totals or quarterly reports.
+# Always mutate in place (append/clear) - main.py holds a reference to this same list.
+restocking_orders = []
+
 # All data is now loaded from JSON files in the data/ directory
 # This allows for easier maintenance and updates of the sample data

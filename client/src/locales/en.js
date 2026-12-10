@@ -4,6 +4,7 @@ export default {
     overview: 'Overview',
     inventory: 'Inventory',
     orders: 'Orders',
+    restocking: 'Restocking',
     finance: 'Finance',
     demandForecast: 'Demand Forecast',
     companyName: 'Catalyst Components',
@@ -112,7 +113,15 @@ export default {
     onTimeDelivery: 'On-Time Delivery',
     itemsCount: '{count} items',
     quantity: 'Qty',
+    submittedOrders: {
+      title: 'Submitted Orders',
+      empty: 'No restocking orders have been submitted yet.',
+      filtersNote: 'Page filters do not apply to this section.'
+    },
     table: {
+      submitted: 'Submitted',
+      leadTime: 'Lead Time',
+      total: 'Total',
       orderNumber: 'Order Number',
       orderId: 'Order ID',
       orderDate: 'Order Date',
@@ -127,6 +136,49 @@ export default {
       expectedDelivery: 'Expected Delivery',
       actualDelivery: 'Actual Delivery'
     }
+  },
+
+  // Restocking
+  restocking: {
+    title: 'Restocking',
+    subtitle: 'Choose a budget and review the recommended purchases to cover forecast shortfalls',
+    budgetLabel: 'Restocking Budget',
+    budgetMin: 'Min',
+    budgetMax: 'Max (cover all shortfalls)',
+    summary: {
+      budget: 'Budget',
+      committed: 'Committed',
+      remaining: 'Remaining',
+      leadTime: 'Estimated Lead Time',
+      leadTimeOnSubmit: 'Calculated on submit'
+    },
+    recommendedTitle: 'Recommended Items',
+    table: {
+      sku: 'SKU',
+      itemName: 'Item Name',
+      category: 'Category',
+      forecastDemand: 'Forecast Demand',
+      currentStock: 'Current Stock',
+      quantity: 'Quantity to Order',
+      unitCost: 'Unit Cost',
+      lineTotal: 'Line Total'
+    },
+    notAffordable: '{count} shortfall item(s) not affordable at this budget.',
+    emptyState: 'The current budget is too low to cover any shortfall item. Increase the budget to see recommendations.',
+    noShortfalls: 'No items currently have a forecast shortfall.',
+    placeOrder: 'Place Order',
+    submitting: 'Submitting...',
+    confirmation: {
+      title: 'Order submitted',
+      orderId: 'Order ID',
+      total: 'Total',
+      leadTime: 'Lead time',
+      days: '{count} days',
+      expectedDelivery: 'Expected delivery',
+      viewInOrders: 'View in Orders'
+    },
+    submitError: 'Failed to submit the restocking order.',
+    loadError: 'Failed to load demand forecasts: '
   },
 
   // Finance/Spending
@@ -206,7 +258,8 @@ export default {
     backordered: 'Backordered',
     inStock: 'In Stock',
     lowStock: 'Low Stock',
-    adequate: 'Adequate'
+    adequate: 'Adequate',
+    submitted: 'Submitted'
   },
 
   // Trends
